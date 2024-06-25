@@ -16,7 +16,8 @@ If you are interested in using eyetracking, install with the optional extra:
 ```
 pip install ./matbii[tobii]
 ```
-> NOTE: only tobii pro eyetrackers are supported currently.
+> [!NOTE]
+> only tobii pro eyetrackers are supported currently.
 
 ## Run & Configure
 
@@ -54,8 +55,8 @@ The `config` option specifies the path to a config file that contains various se
 | **logging_level**                   | `string ` | logging level, one of: `"info", "debug"`                        |
 
 See [experiment-1-config.json](https://github.com/dicelab-rhul/icua2/tree/main/example/matbii/example/experiment-1/experiment-1-config.json) for an example. Note that not all values need to be specified. Default values can be found: [here](https://github.com/dicelab-rhul/icua2/blob/main/example/matbii/matbii/tasks/config.schema.json).
-
-### Experiment Configuration
+ 
+## Experiment Configuration
 
 Your experiment configuration directory should look like:
 ```
@@ -68,32 +69,71 @@ experiment-1
     ├── tracking.json
     └── tracking.sch
 ```
-> NOTE: `experiment-1-config.json` does not need to be part of this directory, but it is often the most convenient place for it. 
 
-> NOTE: Not all files need to be specified, only those that you want to override.
+This directory contains files for configuring each task. These will override the default task files that are defined as part of the `matbii` package.
 
-This directory contains the task files for running the experiments. These will override the default files that are defined as part of the `matbii` package. Below is a comprehensive guide to these files.
+> [!NOTE]
+> `experiment-1-config.json` does not need to be part of this directory, but it is often the most convenient place for it. Additionally, not all files need to be specified, only those that you want to override.
 
 
-### Task Configuration  
+## Task Configuration  
 
 Task configuration files (`.json` extension) are used to configure a tasks initial state and UI. The options are documented below:
 
-#### System Monitoring
+### System Monitoring
 
 COMING SOON
 
-#### Resource Management
+### Resource Management
 
 COMING SOON
 
-#### Tracking
+### Tracking
 
 COMING SOON
 
-### Task Schedules
+## Task Schedules
+
+Task schedule files define how each task evolves over time. For a comprehensive guide on defining schedules, see [pyfuncschedule](https://github.com/BenedictWilkins/pyfuncschedule/tree/main).
+Each task has a set of actions that can be taken, these are provided in a table in the respective sections below. An example schedule file is also provided.
+
+### System Monitoring
+
+| Method Name              | Description                                                              | Example  |
+|--------------------------|--------------------------------------------------------------------------|----------|
+| `on_light(target)`       | Turn on the given light `target` = `1` or `2`                            |`on_light(1) @ [10]:*`|
+| `off_light(target)`      | Turn off the given light `target` = `1` or `2`                           |`off_light(1) @ [10]:*`|
+| `toggle_light(target)`   | Toggle (on->off, off->on) the given light  `target` = `1` or `2`         |`toggle_light(2) @ [10]:*`|
+| `perturb_slider(target)` | Perturb the given slider by +/- 1 slot, `target` = `1`, `2`, `3`, or `4` |`perturb_slider(1) @ [uniform(5,6)]:*`|
+
+Example file `system_monitoring.sch`:
+
+```
+####  System Monitoring Task Schedule ####
+
+# This will flip a light to its failures state at intervals between 5 and 10 repeatedly (until the end of the experiment).
+off_light(1) @ [uniform(5,10)]:*    # this means failure for light 1
+on_light(2) @ [uniform(5,10)]:*     # this means failure for light 2
+
+# this randomly moves the sliders (up/down by 1) at intervals between 3 and 6 seconds repeatedly (until the end of the experiment).
+perturb_slider(1) @ [uniform(3,6)]:*
+perturb_slider(2) @ [uniform(3,6)]:*
+perturb_slider(3) @ [uniform(3,6)]:*
+perturb_slider(4) @ [uniform(3,6)]:*
+```
+
+### Resource Management
 
 COMING SOON
+
+### Tracking
+
+| Method Name                     | Description                                                | Examples                                 |                                                       
+|---------------------------------|------------------------------------------------------------|------------------------------------------|
+| `move_target(direction, speed)` | Move the target in a given direction at a given speed.     | `move_target((0,1), 5) @ [0.1]:*`        |
+| `perturb_target(speed)`         | Perturb the target in a random direction at a given speed. | `perturb_target(5) @ [0.1]:*`            |
+> [!NOTE]
+> The speed parameter is treated as a scaling of the direction. Each time the action is triggered the target will move `direction * speed` units. These units are defined in the task definition (svg coordinate space). In the examples above the event is triggered event 0.1 seconds, we can therefore think of the speed as 50 units per second. 
 
 ## Eyetracking 
 

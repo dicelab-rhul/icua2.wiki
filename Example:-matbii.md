@@ -124,7 +124,14 @@ perturb_slider(4) @ [uniform(3,6)]:*
 
 ### Resource Management
 
-COMING SOON
+| Method Name                    | Description                                               | Examples                        |
+|--------------------------------|-----------------------------------------------------------|---------------------------------|
+| `burn_fuel(target, burn)`      | Burns a given amount of fuel in the target tank.          | COMING SOON |
+| `pump_fuel(target, flow)`      | Pumps a given amount of fuel to/from the given tanks.     | COMING SOON |
+| `toggle_pump_failure(target)`  | Toggle a pump failure (on/off -> failure, failure -> off) | COMING SOON |
+| `toggle_pump(target)`          | Toggle pump state (on->off, off->on)                      | COMING SOON |
+
+EXAMPLE COMING SOON
 
 ### Tracking
 
@@ -134,6 +141,8 @@ COMING SOON
 | `perturb_target(speed)`         | Perturb the target in a random direction at a given speed. | `perturb_target(5) @ [0.1]:*`            |
 > [!NOTE]
 > The speed parameter is treated as a scaling of the direction. Each time the action is triggered the target will move `direction * speed` units. These units are defined in the task definition (svg coordinate space). In the examples above the event is triggered event 0.1 seconds, we can therefore think of the speed as 50 units per second. 
+
+EXAMPLE COMING SOON
 
 ## Eyetracking 
 
